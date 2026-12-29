@@ -1,0 +1,11 @@
+name: Runhound Monitoring Check
+"on":
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Confirm workflow execution
+        run: echo "Runhound monitoring check completed"
