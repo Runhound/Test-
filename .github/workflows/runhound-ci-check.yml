@@ -1,0 +1,29 @@
+name: Runhound CI Check
+'on':
+  workflow_dispatch: {}
+  push:
+    paths:
+      - .github/workflows/runhound-ci-check.yml
+      - .github/agents/runhound-ci-reviewer.agent.md
+
+permissions:
+  contents: read
+
+jobs:
+  check-agent-profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify the read-only agent profile
+        shell: bash
+        run: |
+          set -eu
+          profile=.github/agents/runhound-ci-reviewer.agent.md
+          test -s "$profile"
+          grep -Fxq 'name: runhound-ci-reviewer' "$profile"
+          grep -Fxq 'tools: ["read", "search"]' "$profile"
+          echo "Runhound profile verified in run $GITHUB_RUN_ID on $GITHUB_SHA"
